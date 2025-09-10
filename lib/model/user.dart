@@ -27,13 +27,8 @@ class User {
   });
 
   factory User.fromMap(Map<String, dynamic> e) {
-    final name = UserName(
-      title: e['name']['title'],
-      first: e['name']['first'],
-      last: e['name']['last'],
-    );
-    final date = e['dob']['date'];
-    final dob = UserDob(date: DateTime.parse(date), age: e['dob']['age']);
+    final name = UserName.fromMap(e['name']);
+    final dob = UserDob.fromMap(e['dob']);
     final picture = UserPicture.fromMap(e['picture']);
     final location = UserLocation.fromMap(e['location']);
     return User(

@@ -7,23 +7,21 @@ class UserLocation {
   final LocationCoordinates coordinates;
   final LocationTimezone timezone;
 
-  UserLocation({required this.city, required this.state, required this.country, required this.postcode, required this.street, required this.coordinates, required this.timezone});
+  UserLocation({
+    required this.city,
+    required this.state,
+    required this.country,
+    required this.postcode,
+    required this.street,
+    required this.coordinates,
+    required this.timezone,
+  });
 
-  factory UserLocation.fromMap(Map<String, dynamic> l){
-    final coordinates = LocationCoordinates(
-      latitude: l['coordinates']['latitude'],
-      longitude: l['coordinates']['longitude'],
-    );
-    final street = LocationStreet(
-      number: l['street']['number'],
-      name: l['street']['name'],
-    );
-
-    final timezone = LocationTimezone(
-      offset: l ['timezone']['offset'],
-      description:l['timezone']['description'],
-    );
-
+  factory UserLocation.fromMap(Map<String, dynamic> l) {
+    final coordinates = LocationCoordinates.fromMap(l['coordinates']);
+    final street = LocationStreet.fromMap(l['street']);
+    final timezone = LocationTimezone.fromMap(l['timezone']);
+    
     return UserLocation(
       city: l['city'],
       state: l['state'],
@@ -41,6 +39,10 @@ class LocationStreet {
   final String name;
 
   LocationStreet({required this.number, required this.name});
+
+  factory LocationStreet.fromMap(Map<String, dynamic> s) {
+    return LocationStreet(number: s['number'], name: s['name']);
+  }
 }
 
 class LocationCoordinates {
@@ -48,6 +50,13 @@ class LocationCoordinates {
   final String longitude;
 
   LocationCoordinates({required this.latitude, required this.longitude});
+
+  factory LocationCoordinates.fromMap(Map<String, dynamic> c) {
+    return LocationCoordinates(
+      latitude: c['latitude'],
+      longitude: c['longitude'],
+    );
+  }
 }
 
 class LocationTimezone {
@@ -55,4 +64,8 @@ class LocationTimezone {
   final String description;
 
   LocationTimezone({required this.offset, required this.description});
+
+  factory LocationTimezone.fromMap(Map<String, dynamic> t) {
+    return LocationTimezone(offset: t['offset'], description: t['description']);
+  }
 }

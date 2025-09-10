@@ -1,4 +1,3 @@
-import 'package:api_test/view/screen1.dart';
 import 'package:api_test/view/screen2.dart';
 import 'package:flutter/material.dart';
 
